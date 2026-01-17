@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
+body{
+     font-family: "Poppins", sans-serif;
+}
+
+
+:root{
+    --gray:#333;
+    --red:#ff4444;
+    --light-gray:#edeef0;
+
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.container{
+    min-height: 100vh;
+    background-color: var(--gray);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.to-do-list{
+    background-color: #fff;
+    width: 90%;
+    max-width: 540px;
+    margin: 100px auto 20px;
+    padding: 40px 30px 70px;
+    border-radius: 10px;
+
+}
+.to-do-list .title img{
+    width: 50px;
+    margin-left: 10px;
+}
+.to-do-list .title{
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+
+}
+.to-do-list .row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    gap: 10px;
+
+}
+.to-do-list .row input{
+    background-color: var(--light-gray);
+    border: none;
+    outline: none;
+    padding: 15px;
+    width: 100%;
+    max-width: 80%;
+    border-radius: 5px;
+    font-size: 14px;
+}
+.to-do-list .row button{
+    border: none;
+    background-color: var(--red);
+    padding: 12px 18px;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.to-do-list .row button:hover{
+   background-color: #cc0000;
+}
+.to-do-list .row .btn-delete-all{
+   background-color: var(--red);
+   color: #fff;
+   border: none;
+   padding: 12px 10px;
+   border-radius: 5px;
+   cursor: pointer;
+   white-space: nowrap;
+}
+.to-do-list .row .btn-delete-all:hover{
+   background-color: #cc0000;
+}
+.to-do-list #task-list li{
+    list-style: none;
+    font-size: 18px;
+    padding: 12px 8px 12px 50px;
+    position: relative;
+    word-break: break-word;
+}
+.to-do-list #task-list span{
+    position: absolute;
+    right: 15px;
+    top: 5px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 25px;
+
+}
+.to-do-list #task-list li::before{
+    content: "";
+    position: absolute;
+    background: url("images/unchecked.png")center/cover;
+    width: 28px;
+    height: 28px;
+    top: 12px;
+    left: 8px;
+    cursor: pointer;
+}
+.to-do-list #task-list li.checked{
+    text-decoration: line-through;
+}
+.to-do-list #task-list li.checked::before{
+    background: url("images/checked.svg")center/cover;
+    
+}
+/* media queries */
+/* tablet */
+@media (max-width:768){
+  .container{
+    padding: 15px;
+  }
+  .to-do-list{
+    padding: 25px 20px 50px;
+    margin: 50px auto 20px;
+  }
+ .to-do-list .row{
+    flex-wrap: wrap;
+  }
+ .to-do-list .row input{
+    max-width: 100%;
+    margin-bottom: 10px;
+  }
+  .to-do-list .row button{
+    flex: 1;
+    min-width: 120px;
+  }
+  .to-do-list .row .btn-delete-all{
+    flex: 1;
+    min-width: 120px;
+  }
+  .to-do-list #task-list li{
+    font-size: 16px;
+    padding: 12px 50px 12px 50px;
+  }
+}
+/* mobile devices */
+@media(max-width:480px) {
+  .to-do-list{
+    padding:20px 15px 40px;
+    margin: 20px auto;
+    border-radius: 8px;
+  }
+  .to-do-list .title{
+    flex-direction: column;
+    text-align: center;
+    margin-bottom: 25px;
+  }
+  .to-do-list .title h1{
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+  .to-do-list .title img{
+    margin-left: 0;
+    width: 40px;
+    height: 40px;
+  }
+ 
+  }
+  .to-do-list .row input{
+    padding: 12px 10px;
+    font-size: 14px;
+    max-width: 100%;
+    align-items: center; 
+    
+  }
+  .to-do-list .row button{
+    padding: 12px 5px;
+    font-size: 14px;
+    width: 90px;
+    margin: 0;
+    
+  }
+  .to-do-list .row .btn-delete-all{
+    padding: 12px 5px;
+    font-size: 14px;
+    width: 90px;
+    margin: 0;
+   
+  }
+
+  .to-do-list #task-list li{
+    font-size: 15px;
+    padding: 12px 45px 12px 45px;
+    
+  }
+  
+  .to-do-list #task-list span{
+    right: 10px;
+    font-size: 22px;
+  }
+
+  
+}  
